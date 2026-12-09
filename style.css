@@ -1,0 +1,117 @@
+/* Jelly's site: the island's own rules. Black, white and grey; the only colour is Jelly's eyes. */
+:root {
+  --bg: #000;
+  --fg: #eef0f5;
+  --dim: #a3a7b0;
+  --faint: rgba(255, 255, 255, .4);
+  --line: rgba(255, 255, 255, .08);
+  --surface: rgba(255, 255, 255, .06);
+  --surface-hi: rgba(255, 255, 255, .11);
+  --eye: #f4f4f8;
+  --ask: #e2aa52;
+  --done: #5cc98a;
+  --spring: cubic-bezier(.32, .72, 0, 1);
+  --f-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --w: 1040px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--f-ui); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body { margin: 0; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+kbd { font: 600 .85em var(--f-ui); padding: 1px 6px; border-radius: 6px; background: var(--surface-hi); white-space: nowrap; }
+:focus-visible { outline: 2px solid rgba(255, 255, 255, .7); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- top bar ---------- */
+.top { max-width: var(--w); margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; }
+.top nav { display: flex; gap: 24px; font-size: 14px; }
+.top nav a { color: var(--dim); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+.eyes-mini { display: inline-flex; gap: 4px; }
+.eyes-mini i { width: 5px; height: 11px; border-radius: 3px; background: var(--eye); box-shadow: 0 0 4px rgba(244, 244, 248, .6); }
+
+/* ---------- hero ---------- */
+.hero { max-width: var(--w); margin: 0 auto; padding: 56px 24px 72px; text-align: center; }
+h1 { font: 600 clamp(34px, 5.6vw, 60px)/1.08 var(--f-display); letter-spacing: -.02em; margin: 56px 0 20px; }
+.lead { max-width: 640px; margin: 0 auto; font-size: clamp(16px, 2vw, 19px); color: var(--dim); }
+.cta { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; background: #fff; color: #000; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform .2s var(--spring), background .2s; }
+.btn:hover { background: #e6e6ea; }
+.btn:active { transform: scale(.96); }
+.btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.ghost { background: var(--surface-hi); color: var(--fg); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .18); }
+.meta { margin: 0; font-size: 13px; color: var(--dim); }
+
+/* The closed island, live: a black pill with the eyes, a line of text and a value on the right. */
+.notch { margin: 0 auto; height: 50px; width: 340px; max-width: 100%; border-radius: 25px; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1);
+  display: flex; align-items: center; gap: 12px; padding: 0 20px 0 14px; overflow: hidden;
+  transition: width .5s var(--spring); --eye: #f4f4f8; font-size: 15px; white-space: nowrap; }
+.notch[data-mood="ask"] { --eye: var(--ask); }
+.notch[data-mood="done"] { --eye: var(--done); }
+.notch.small { width: 120px; }
+.face { width: 34px; height: 34px; flex: none; overflow: visible; filter: drop-shadow(0 0 2px color-mix(in srgb, var(--eye) 70%, transparent)); }
+.notch[data-mood="ask"] .face { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--eye) 75%, transparent)); }
+.face * { transform-box: fill-box; transform-origin: center; }
+.e { opacity: 0; transform: scale(.55); fill: var(--eye); stroke: var(--eye); stroke-width: 2.2; stroke-linecap: round; transition: fill .35s, stroke .35s, opacity .22s, transform .32s var(--spring); }
+.e-open, .e-wide { stroke: none; }
+.e-happy { fill: none; }
+.notch[data-mood="work"] .e-open, .notch[data-mood="idle"] .e-open, .notch[data-mood="ask"] .e-wide, .notch[data-mood="done"] .e-happy, .notch[data-mood="music"] .e-happy { opacity: 1; transform: none; }
+.notch[data-mood="work"] .e-open { transform: scaleY(.72) translateY(1px); }
+.n-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; transition: opacity .2s; }
+.n-text b { font-weight: 600; }
+.n-text span { color: var(--dim); }
+.n-val { color: var(--dim); font-variant-numeric: tabular-nums; transition: opacity .2s; }
+.notch.small .n-text, .notch.small .n-val { opacity: 0; }
+.notch.fade .n-text, .notch.fade .n-val { opacity: 0; }
+
+/* ---------- video ---------- */
+.video { max-width: 900px; margin: 0 auto 96px; padding: 0 24px; }
+.frame { aspect-ratio: 16 / 9; border-radius: 26px; overflow: hidden; background: #0b0b0d; box-shadow: 0 0 0 1px var(--line); }
+.frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- features ---------- */
+.features { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+.feature.flip .copy { order: 2; }
+.feature img { justify-self: center; width: 100%; max-width: 474px; border-radius: 26px; }
+h2 { font: 600 clamp(26px, 3.4vw, 36px)/1.15 var(--f-display); letter-spacing: -.015em; margin: 0 0 14px; }
+.copy p { margin: 0 0 12px; font-size: 17px; color: var(--dim); }
+.copy p.note { font-size: 15px; color: var(--faint); }
+.grid { list-style: none; margin: 0; padding: 56px 0 96px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid li { padding: 22px; border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.grid h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.grid p { margin: 0; font-size: 14px; color: var(--dim); }
+
+/* ---------- install and questions ---------- */
+.install, .faq { max-width: 720px; margin: 0 auto; padding: 0 24px 96px; }
+.install ol { counter-reset: step; list-style: none; padding: 0; margin: 0 0 28px; }
+.install li { counter-increment: step; position: relative; padding: 0 0 20px 48px; color: var(--dim); }
+.install li b { color: var(--fg); font-weight: 600; }
+.install li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-hi); color: var(--fg); display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+details { border-top: 1px solid var(--line); padding: 16px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--dim); font-weight: 400; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 10px 0 0; color: var(--dim); }
+
+.foot { max-width: var(--w); margin: 0 auto; padding: 28px 24px 48px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--dim); }
+
+@media (max-width: 760px) {
+  .top nav { display: none; }
+  .hero { padding-top: 32px; }
+  h1 br { display: none; }
+  .feature { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
+  .feature.flip .copy { order: 0; }
+  .grid { grid-template-columns: 1fr; }
+  .notch { width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .notch, .e, .btn { transition: none; }
+}
