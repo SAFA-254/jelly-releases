@@ -118,7 +118,6 @@
             <div class="ss-buttons"><span class="ss-btn ss-hit">Выполнить в&nbsp;любом случае<i>2</i></span><span class="ss-btn">Не&nbsp;выполнять</span></div>
           </div>
         </div>
-        <p class="sha" id="sha" hidden>Проверить файл: SHA-256 <code id="sha-value"></code>. В&nbsp;PowerShell: <code>Get-FileHash .\Jelly-*.exe</code></p>
         <p class="warn">Скачивайте Jelly только с&nbsp;этого сайта или со&nbsp;<a href="https://github.com/SAFA-254/jelly-releases/releases">страницы версий на&nbsp;GitHub</a>.</p>
       </li>
       <li><b>Наведите курсор на&nbsp;островок</b> вверху экрана — он раскроется. Правый клик по&nbsp;значку Jelly в&nbsp;трее открывает настройки. Дальше Jelly обновляется сам.</li>
@@ -131,6 +130,7 @@
     <details><summary>Нужен ли Claude Code или Codex?</summary><p>Нет. Музыка, телефон, календарь, погода, фокус, буфер обмена и&nbsp;система работают без них. Функции для агентов появляются, только если они установлены.</p></details>
     <details><summary>Это платно?</summary><p>Нет, Jelly бесплатный и&nbsp;без рекламы.</p></details>
     <details><summary>Сколько он ест памяти и&nbsp;батареи?</summary><p>В&nbsp;покое Jelly почти не&nbsp;нагружает процессор: глаза моргают короткими сериями, на&nbsp;батарее свечение под музыку обновляется реже. Если хочется ещё легче, в&nbsp;настройках выберите материал «Сплошной».</p></details>
+    <details><summary>Как проверить, что скачанный файл настоящий?</summary><p>Самое простое — скачивать только с&nbsp;этого сайта. Для тех, кто хочет проверить сам: у&nbsp;каждого файла есть «отпечаток» SHA-256 — длинная строка, которая меняется, если в&nbsp;файле изменить хоть один байт. Это не&nbsp;ключ и&nbsp;не&nbsp;пароль, вводить его никуда не&nbsp;нужно. В&nbsp;PowerShell выполните <code>Get-FileHash .\Jelly-*.exe</code> в&nbsp;папке загрузок: строка должна совпасть с&nbsp;этой.</p><p class="sha" id="sha" hidden><code id="sha-value"></code></p></details>
     <details><summary>Обновления безопасны?</summary><p>Каждое обновление подписано ключом автора. Jelly проверяет подпись и&nbsp;не&nbsp;ставит ничего без неё.</p></details>
     <details><summary>Как удалить?</summary><p>Параметры Windows → Приложения → Jelly → Удалить. Настройки остаются в&nbsp;папке <code>%APPDATA%\Jelly</code>, её можно удалить вручную.</p></details>
     <details><summary>А&nbsp;на&nbsp;Mac или на&nbsp;английском?</summary><p>Jelly работает на&nbsp;Windows 10 и&nbsp;11. Английский интерфейс готовится, Mac пока не&nbsp;планируется.</p></details>
