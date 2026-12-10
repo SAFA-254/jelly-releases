@@ -10,6 +10,9 @@
     const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name) && /^Jelly-Setup\.exe$/i.test(a.name))
       || (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
     if (exe) for (const id of ['download', 'download2']) document.getElementById(id).href = exe.browser_download_url;
+    // GitHub gives each file's SHA-256: shown so the download can be checked against a fake copy.
+    const sha = exe && /^sha256:([0-9a-f]{64})$/.exec(exe.digest || '');
+    if (sha) { document.getElementById('sha-value').textContent = sha[1]; document.getElementById('sha').hidden = false; }
     const v = String(rel.tag_name || '').replace(/^v/, '');
     if (/^\d+\.\d+\.\d+$/.test(v)) document.getElementById('version').textContent = `Версия ${v}`;
   } catch { /* the releases page stays */ }
@@ -38,12 +41,12 @@
   const what = document.getElementById('n-what');
   const val = document.getElementById('n-val');
   const states = [
-    { mood: 'work', who: 'shop', what: 'правит payment.ts', val: '2:14', ms: 3200 },
-    { mood: 'ask', who: 'Нужен ответ', what: 'npm test -- cart', val: '', ms: 3200 },
-    { mood: 'work', who: 'shop', what: 'запускает тесты', val: '3:02', ms: 2600 },
-    { mood: 'done', who: 'shop', what: 'готово за 3 мин 40 с', val: '', ms: 3200 },
-    { mood: 'idle', small: true, ms: 2400 },
     { mood: 'music', who: 'Ночной город', what: 'Лучи', val: '1:15', ms: 3400 },
+    { mood: 'work', who: 'Аня', what: 'во сколько встречаемся?', val: '', ms: 3200 },
+    { mood: 'work', who: 'Созвон', what: 'через 10 мин', val: '15:00', ms: 3000 },
+    { mood: 'work', who: 'Фокус', what: 'до 16:25', val: '24:12', ms: 2800 },
+    { mood: 'done', who: 'Загрузка', what: 'готово', val: '', ms: 2600 },
+    { mood: 'idle', small: true, ms: 2400 },
   ];
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0;
