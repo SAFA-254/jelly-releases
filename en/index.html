@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelly: a Dynamic Island for Windows</title>
+<meta name="description" content="Jelly is a little island at the top of your Windows screen: music with synced lyrics, messages and calls from your phone, your next meeting, weather and a focus timer. Free.">
+<meta property="og:title" content="Jelly: a Dynamic Island for Windows">
+<meta property="og:description" content="Music, phone and calendar at the top of your Windows screen. Free.">
+<meta property="og:image" content="https://jelly.safaraly.dev/assets/en/open-music.webp">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#000000">
+<link rel="alternate" hreflang="ru" href="https://jelly.safaraly.dev/">
+<link rel="alternate" hreflang="en" href="https://jelly.safaraly.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://jelly.safaraly.dev/en/">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><span class="eyes-mini" aria-hidden="true"><i></i><i></i></span>Jelly</a>
+  <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="#help">Help</a><a class="lang" href="../" hreflang="ru" lang="ru" data-lang="ru" title="Русская версия">RU</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <!-- A live copy of the closed island: the eyes change with what Jelly is showing. -->
+    <div class="notch" id="notch" data-mood="music" aria-hidden="true">
+      <svg class="face" viewBox="0 0 24 24">
+        <g class="e e-open"><rect x="6.1" y="7.6" width="3.9" height="8.8" rx="1.95"/><rect x="14" y="7.6" width="3.9" height="8.8" rx="1.95"/></g>
+        <g class="e e-wide"><rect x="5.7" y="6.6" width="4.7" height="10.6" rx="2.35"/><rect x="13.6" y="6.6" width="4.7" height="10.6" rx="2.35"/></g>
+        <path class="e e-happy" d="M5.7 13.8 Q8.1 9.8 10.5 13.8 M13.5 13.8 Q15.9 9.8 18.3 13.8"/>
+      </svg>
+      <span class="n-text"><b id="n-who">Night City</b> <span id="n-what">Rays</span></span>
+      <span class="n-val" id="n-val">1:15</span>
+    </div>
+
+    <h1>Music, phone and&nbsp;calendar <br>at&nbsp;the top of&nbsp;your screen</h1>
+    <p class="lead">Jelly is a little island for Windows, like the notch on a&nbsp;laptop. It shows what’s playing, messages from your phone and your next meeting, and opens into a&nbsp;player, calendar or timer when you hover over it.</p>
+    <div class="cta">
+      <a class="btn" id="download" href="https://github.com/SAFA-254/jelly-releases/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+        Download for Windows
+      </a>
+      <p class="meta"><span id="version">Latest version</span> · Windows 10 and 11 · free</p>
+    </div>
+  </section>
+
+  <!-- The video: put the YouTube video id into data-youtube and the section appears. -->
+  <section class="video" id="video" data-youtube="" hidden>
+    <div class="frame"></div>
+  </section>
+
+  <section class="features" id="features">
+    <article class="feature">
+      <div class="copy">
+        <h2>Music from any player</h2>
+        <p>Spotify, YouTube in a&nbsp;browser, Windows Media Player: whatever plays shows up in the notch. Album art, seeking, volume and lyrics line by&nbsp;line.</p>
+        <p class="note">Nothing to set up: start the music and it appears.</p>
+      </div>
+      <img src="../assets/en/open-music.webp" width="474" height="246" alt="The player in the island: album art, track name, progress bar and buttons" loading="lazy">
+    </article>
+
+    <article class="feature flip">
+      <div class="copy">
+        <h2>Your phone, close by</h2>
+        <p>Messages from your Android phone appear in the notch, and you can reply from your computer. See who’s calling and your phone’s battery, and press “Find” to make it ring.</p>
+        <p class="note">Through the free KDE Connect app, over your home Wi-Fi, no cloud.</p>
+      </div>
+      <img src="../assets/en/open-phone.webp" width="474" height="463" alt="The Phone tab: a Galaxy online, messages from Telegram and WhatsApp" loading="lazy">
+    </article>
+
+    <ul class="grid">
+      <li><h3>Calendar and&nbsp;weather</h3><p>Your next meeting from Google or Outlook and a&nbsp;reminder 10&nbsp;minutes before, with a&nbsp;“Join” button. Weather for your city.</p></li>
+      <li><h3>Focus</h3><p>A&nbsp;15–60 minute timer with a&nbsp;countdown in the notch. While you focus, the phone stays quiet.</p></li>
+      <li><h3>Volume and&nbsp;battery</h3><p>Volume, brightness, keyboard layout, headphones and a&nbsp;low battery: briefly in the notch instead of system pop-ups.</p></li>
+      <li><h3>Clipboard</h3><p>Recently copied text, links and images, with search. Passwords from password managers are never saved.</p></li>
+      <li><h3>System</h3><p>CPU, memory, laptop and Bluetooth headphone battery, and an internet speed test.</p></li>
+      <li><h3>Personality</h3><p>Jelly’s eyes show its mood: listening to music, happy, sleepy at night. Click and it winks.</p></li>
+    </ul>
+  </section>
+
+  <section class="features dev" id="dev">
+    <header class="dev-head">
+      <p class="kicker">For developers</p>
+      <h2>Keeps an eye on Claude Code and&nbsp;Codex</h2>
+      <p>If Claude Code or Codex is on your computer, Jelly turns on developer mode by itself. Everyone else never sees these features.</p>
+    </header>
+    <article class="feature">
+      <div class="copy">
+        <h3 class="h-sub">See what the agent is doing</h3>
+        <p>Which file it’s editing, which command it’s running and how long it’s been at it. If the agent keeps a plan, the notch shows “2/4”, and hovering shows every step.</p>
+        <p class="note">You can “whisper” a note without stopping the work, and queue up the next task.</p>
+      </div>
+      <img src="../assets/en/open-agent.webp" width="474" height="460" alt="The open island: a Claude Code task, a four-step plan and the “Whisper to Claude” field" loading="lazy">
+    </article>
+
+    <article class="feature flip">
+      <div class="copy">
+        <h3 class="h-sub">Permissions right in&nbsp;the notch</h3>
+        <p>When Claude Code wants to run a&nbsp;command, the island opens by itself: “Allow”, “Always” or “Deny”. No hunting for the terminal window.</p>
+        <p class="note">While the agent waits, <kbd>Ctrl+Shift+Y</kbd> allows and <kbd>Ctrl+Shift+N</kbd> denies. Ask about your screen with <kbd>Ctrl+Shift+Space</kbd>: Claude or Codex answers on your own subscription.</p>
+      </div>
+      <img src="../assets/en/open-permission.webp" width="474" height="240" alt="A permission request: run npm test, with Allow, Always and Deny buttons" loading="lazy">
+    </article>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install</h2>
+    <ol>
+      <li><b>Download</b> the installer with the button above and run it. Jelly installs in a&nbsp;couple of seconds and appears at the top of your screen.</li>
+      <li>
+        <b>If Windows shows a&nbsp;blue “Windows protected your PC” window</b>, click “More info”, then “Run anyway”. Windows greets every app without a&nbsp;paid publisher certificate this way.
+        <!-- A sketch of the SmartScreen window: where to click, in order. -->
+        <div class="smartscreen" role="img" aria-label="Sketch of the window: first the “More info” link, then the “Run anyway” button">
+          <div class="ss-win">
+            <b>Windows protected your PC</b>
+            <p>Microsoft Defender SmartScreen prevented an unrecognized app from starting…</p>
+            <span class="ss-link">More info<i>1</i></span>
+            <div class="ss-buttons"><span class="ss-btn ss-hit">Run anyway<i>2</i></span><span class="ss-btn">Don’t run</span></div>
+          </div>
+        </div>
+        <p class="warn">Only download Jelly from this site or from the <a href="https://github.com/SAFA-254/jelly-releases/releases">releases page on GitHub</a>.</p>
+      </li>
+      <li><b>Hover over the island</b> at the top of the screen and it opens. Right-click Jelly’s tray icon for settings. From then on, Jelly updates itself.</li>
+    </ol>
+    <a class="btn ghost" id="download2" href="https://github.com/SAFA-254/jelly-releases/releases/latest">Download for Windows</a>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Do I need Claude Code or Codex?</summary><p>No. Music, phone, calendar, weather, focus, clipboard and system all work without them. The agent features only appear if one of them is installed.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, Jelly is free, with no ads.</p></details>
+    <details><summary>What language is it in?</summary><p>Jelly follows your Windows display language: English, or Russian on Russian-language systems. To switch, right-click the tray icon → “Язык · Language”.</p></details>
+    <details><summary>How much memory and battery does it use?</summary><p>At rest Jelly barely touches the CPU: the eyes blink in short bursts, and on battery the glow that follows the music updates less often. For an even lighter Jelly, pick the “Solid” material in settings.</p></details>
+    <details><summary>How do I check the download is genuine?</summary><p>The simplest way is to download only from this site. If you’d like to check it yourself: every file has a&nbsp;SHA-256 “fingerprint”, a&nbsp;long string that changes if even one byte of the file changes. It isn’t a&nbsp;key or a&nbsp;password, and you never type it anywhere. In PowerShell, run <code>Get-FileHash .\Jelly-*.exe</code> in your Downloads folder: the result should match this one.</p><p class="sha" id="sha" hidden><code id="sha-value"></code></p></details>
+    <details><summary>Are updates safe?</summary><p>Every update is signed with the author’s key. Jelly checks the signature and installs nothing without it.</p></details>
+    <details><summary>How do I uninstall it?</summary><p>Windows Settings → Apps → Jelly → Uninstall. Settings stay in the <code>%APPDATA%\Jelly</code> folder, which you can delete by hand.</p></details>
+    <details><summary>Is there a&nbsp;Mac version?</summary><p>Not yet. Jelly runs on Windows 10 and&nbsp;11.</p></details>
+  </section>
+
+  <section class="faq privacy" id="privacy">
+    <h2>Privacy</h2>
+    <p>Jelly collects no analytics and sends the author nothing about you or your computer. History, to-dos and settings stay on your computer; the clipboard stays in memory only, until you quit.</p>
+    <p>Jelly only goes online to reach:</p>
+    <ul>
+      <li><b>GitHub</b>: checking for updates, every few hours.</li>
+      <li><b>lrclib.net</b>: lyrics, sending the title, artist and length of the track that’s playing. Can be turned off in the tray.</li>
+      <li><b>Open-Meteo</b>: weather for the city in your settings.</li>
+      <li><b>Your calendar</b>: at the link you gave it.</li>
+      <li><b>Cloudflare</b>: the internet speed test, only when you press the button.</li>
+    </ul>
+    <p>Your phone talks to your computer directly over your Wi-Fi, with no cloud, and only after you confirm on both devices. Screen questions (developer mode) send a&nbsp;snapshot of the window to Claude Code or Codex under your account, only when you ask.</p>
+    <p class="note">Jelly is distributed free of charge, “as is”, without warranty. By installing it you agree to this.</p>
+  </section>
+
+  <section class="faq help" id="help">
+    <h2>Help</h2>
+    <p>Found a&nbsp;bug or have an idea? Write on <a href="https://github.com/SAFA-254/jelly-releases/issues/new">Jelly’s issues page</a> (a&nbsp;GitHub account is needed). If Jelly acts strangely: right-click the tray icon → “Help” → “Save a&nbsp;support report”, and attach that file.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="eyes-mini" aria-hidden="true"><i></i><i></i></span>
+  <span>Jelly · <a href="https://github.com/SAFA-254/jelly-releases/releases">all versions</a> · <a href="#privacy">privacy</a> · <a href="#help">help</a> · <a href="../" hreflang="ru" lang="ru" data-lang="ru">по-русски</a></span>
+</footer>
+
+<script src="../lang.js"></script>
+<script src="../site.js" defer></script>
+</body>
+</html>

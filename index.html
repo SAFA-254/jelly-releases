@@ -9,6 +9,10 @@
 <meta property="og:description" content="Музыка, телефон и календарь у верхнего края экрана Windows. Бесплатно.">
 <meta property="og:image" content="https://jelly.safaraly.dev/assets/open-music.webp">
 <meta name="theme-color" content="#000000">
+<link rel="alternate" hreflang="ru" href="https://jelly.safaraly.dev/">
+<link rel="alternate" hreflang="en" href="https://jelly.safaraly.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://jelly.safaraly.dev/en/">
+<script src="lang.js"></script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -17,7 +21,7 @@
 
 <header class="top">
   <a class="brand" href="#"><span class="eyes-mini" aria-hidden="true"><i></i><i></i></span>Jelly</a>
-  <nav><a href="#features">Возможности</a><a href="#install">Установка</a><a href="#faq">Вопросы</a><a href="#help">Помощь</a></nav>
+  <nav><a href="#features">Возможности</a><a href="#install">Установка</a><a href="#faq">Вопросы</a><a href="#help">Помощь</a><a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" title="English version">EN</a></nav>
 </header>
 
 <main>
@@ -133,7 +137,8 @@
     <details><summary>Как проверить, что скачанный файл настоящий?</summary><p>Самое простое — скачивать только с&nbsp;этого сайта. Для тех, кто хочет проверить сам: у&nbsp;каждого файла есть «отпечаток» SHA-256 — длинная строка, которая меняется, если в&nbsp;файле изменить хоть один байт. Это не&nbsp;ключ и&nbsp;не&nbsp;пароль, вводить его никуда не&nbsp;нужно. В&nbsp;PowerShell выполните <code>Get-FileHash .\Jelly-*.exe</code> в&nbsp;папке загрузок: строка должна совпасть с&nbsp;этой.</p><p class="sha" id="sha" hidden><code id="sha-value"></code></p></details>
     <details><summary>Обновления безопасны?</summary><p>Каждое обновление подписано ключом автора. Jelly проверяет подпись и&nbsp;не&nbsp;ставит ничего без неё.</p></details>
     <details><summary>Как удалить?</summary><p>Параметры Windows → Приложения → Jelly → Удалить. Настройки остаются в&nbsp;папке <code>%APPDATA%\Jelly</code>, её можно удалить вручную.</p></details>
-    <details><summary>А&nbsp;на&nbsp;Mac или на&nbsp;английском?</summary><p>Jelly работает на&nbsp;Windows 10 и&nbsp;11. Английский интерфейс готовится, Mac пока не&nbsp;планируется.</p></details>
+    <details><summary>А&nbsp;на&nbsp;английском?</summary><p>Да. Jelly говорит на&nbsp;языке Windows: по-русски или по-английски. Переключить можно в&nbsp;трее: правый клик по&nbsp;значку → «Язык · Language».</p></details>
+    <details><summary>А&nbsp;на&nbsp;Mac?</summary><p>Пока нет. Jelly работает на&nbsp;Windows 10 и&nbsp;11.</p></details>
   </section>
 
   <section class="faq privacy" id="privacy">
@@ -159,7 +164,7 @@
 
 <footer class="foot">
   <span class="eyes-mini" aria-hidden="true"><i></i><i></i></span>
-  <span>Jelly · <a href="https://github.com/SAFA-254/jelly-releases/releases">все версии</a> · <a href="#privacy">приватность</a> · <a href="#help">помощь</a></span>
+  <span>Jelly · <a href="https://github.com/SAFA-254/jelly-releases/releases">все версии</a> · <a href="#privacy">приватность</a> · <a href="#help">помощь</a> · <a href="en/" hreflang="en" lang="en" data-lang="en">in English</a></span>
 </footer>
 
 <script src="site.js" defer></script>

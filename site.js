@@ -1,5 +1,7 @@
 'use strict';
 
+const EN = document.documentElement.lang === 'en';
+
 // The download buttons point at the newest installer, and the version is shown under them.
 // Without the GitHub API (no script, rate limit) the buttons keep the releases page.
 (async () => {
@@ -14,7 +16,7 @@
     const sha = exe && /^sha256:([0-9a-f]{64})$/.exec(exe.digest || '');
     if (sha) { document.getElementById('sha-value').textContent = sha[1]; document.getElementById('sha').hidden = false; }
     const v = String(rel.tag_name || '').replace(/^v/, '');
-    if (/^\d+\.\d+\.\d+$/.test(v)) document.getElementById('version').textContent = `Версия ${v}`;
+    if (/^\d+\.\d+\.\d+$/.test(v)) document.getElementById('version').textContent = EN ? `Version ${v}` : `Версия ${v}`;
   } catch { /* the releases page stays */ }
 })();
 
@@ -25,7 +27,7 @@
   if (!id || !/^[\w-]{6,20}$/.test(id)) return;
   const f = document.createElement('iframe');
   f.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-  f.title = 'Jelly за пару минут';
+  f.title = EN ? 'Jelly in two minutes' : 'Jelly за пару минут';
   f.loading = 'lazy';
   f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
   f.allowFullscreen = true;
@@ -40,7 +42,14 @@
   const who = document.getElementById('n-who');
   const what = document.getElementById('n-what');
   const val = document.getElementById('n-val');
-  const states = [
+  const states = EN ? [
+    { mood: 'music', who: 'Night City', what: 'Rays', val: '1:15', ms: 3400 },
+    { mood: 'work', who: 'Anna', what: 'what time are we meeting?', val: '', ms: 3200 },
+    { mood: 'work', who: 'Team call', what: 'in 10 min', val: '3:00 PM', ms: 3000 },
+    { mood: 'work', who: 'Focus', what: 'until 4:25 PM', val: '24:12', ms: 2800 },
+    { mood: 'done', who: 'Download', what: 'done', val: '', ms: 2600 },
+    { mood: 'idle', small: true, ms: 2400 },
+  ] : [
     { mood: 'music', who: 'Ночной город', what: 'Лучи', val: '1:15', ms: 3400 },
     { mood: 'work', who: 'Аня', what: 'во сколько встречаемся?', val: '', ms: 3200 },
     { mood: 'work', who: 'Созвон', what: 'через 10 мин', val: '15:00', ms: 3000 },
