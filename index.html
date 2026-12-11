@@ -3,21 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jelly — островок для Windows</title>
-<meta name="description" content="Jelly — островок у верхнего края экрана Windows: музыка с текстом песен, сообщения и звонки с телефона, ближайшая встреча, погода и таймер фокуса. Бесплатно.">
-<meta property="og:title" content="Jelly — островок для Windows">
-<meta property="og:description" content="Музыка, телефон и календарь у верхнего края экрана Windows. Бесплатно.">
-<meta property="og:image" content="https://jelly.safaraly.dev/assets/open-music.webp">
-<meta name="theme-color" content="#000000">
+<title>Jelly — Dynamic Island для Windows 10 и 11, бесплатно</title>
+<meta name="description" content="Jelly — островок вверху экрана Windows, как Dynamic Island на iPhone: музыка с текстом песен, сообщения и звонки с Android-телефона, ближайшая встреча, погода и таймер фокуса. Бесплатно.">
+<link rel="canonical" href="https://jelly.safaraly.dev/">
 <link rel="alternate" hreflang="ru" href="https://jelly.safaraly.dev/">
 <link rel="alternate" hreflang="en" href="https://jelly.safaraly.dev/en/">
 <link rel="alternate" hreflang="x-default" href="https://jelly.safaraly.dev/en/">
-<script src="lang.js?v=397ebee"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jelly">
+<meta property="og:url" content="https://jelly.safaraly.dev/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Jelly — Dynamic Island для Windows">
+<meta property="og:description" content="Музыка с текстом песен, сообщения с телефона и ближайшая встреча — на островке вверху экрана. Бесплатно.">
+<meta property="og:image" content="https://jelly.safaraly.dev/assets/og-ru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Островок Jelly с плеером вверху экрана Windows">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=397ebee">
+<link rel="stylesheet" href="style.css?v=w1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jelly","url":"https://jelly.safaraly.dev/",
+ "description":"Бесплатный островок для Windows 10 и 11, как Dynamic Island: музыка с текстом песен, уведомления и звонки с Android-телефона, календарь, погода и таймер фокуса.",
+ "applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":["ru","en"],
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "downloadUrl":"https://github.com/SAFA-254/jelly-releases/releases/latest",
+ "image":"https://jelly.safaraly.dev/assets/og-ru.jpg",
+ "screenshot":["https://jelly.safaraly.dev/assets/open-music.webp","https://jelly.safaraly.dev/assets/open-phone.webp"]}
+</script>
 </head>
 <body>
+
+<!-- Shown by lang.js to a visitor whose browser reads another language. -->
+<p class="lang-bar" id="lang-bar" lang="en" hidden>This page is in Russian. <a href="en/" hreflang="en" data-lang="en">English version →</a> <button type="button" class="lang-x" aria-label="Close">×</button></p>
 
 <header class="top">
   <a class="brand" href="#"><span class="eyes-mini" aria-hidden="true"><i></i><i></i></span>Jelly</a>
@@ -37,14 +57,14 @@
       <span class="n-val" id="n-val">1:15</span>
     </div>
 
-    <h1>Музыка, телефон и&nbsp;календарь <br>у&nbsp;края экрана</h1>
-    <p class="lead">Jelly — островок для Windows, как чёлка на&nbsp;ноутбуке. Показывает, что играет, сообщения с&nbsp;телефона и&nbsp;ближайшую встречу, а&nbsp;при наведении раскрывается в&nbsp;плеер, календарь или таймер.</p>
-    <div class="cta">
-      <a class="btn" id="download" href="https://github.com/SAFA-254/jelly-releases/releases/latest">
+    <h1>Музыка, телефон и&nbsp;календарь <br>у&nbsp;верхнего края&nbsp;экрана</h1>
+    <p class="lead">Jelly — островок для Windows, как Dynamic Island на&nbsp;iPhone. Видно, что играет, кто написал и&nbsp;когда созвон, а&nbsp;при наведении островок раскрывается в&nbsp;плеер, календарь или таймер.</p>
+    <div class="cta" data-cta>
+      <a class="btn" id="download" data-download href="https://github.com/SAFA-254/jelly-releases/releases/latest">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
         Скачать для Windows
       </a>
-      <p class="meta"><span id="version">Последняя версия</span> · Windows 10 и 11 · бесплатно</p>
+      <p class="meta">Бесплатно · Windows 10 и&nbsp;11 · <span id="version">последняя версия</span></p>
     </div>
   </section>
 
@@ -57,64 +77,44 @@
     <article class="feature">
       <div class="copy">
         <h2>Музыка из&nbsp;любого плеера</h2>
-        <p>Spotify, Яндекс Музыка, YouTube в&nbsp;браузере — что играет, то и&nbsp;в&nbsp;чёлке. Обложка, перемотка, громкость и&nbsp;текст песни строка за&nbsp;строкой.</p>
-        <p class="note">Настраивать ничего не&nbsp;нужно: включите музыку — она появится сама.</p>
+        <p>Spotify, Яндекс Музыка, YouTube в&nbsp;браузере — что играет, то и&nbsp;на&nbsp;островке. Обложка, перемотка, громкость и&nbsp;текст песни, который идёт вместе с&nbsp;музыкой.</p>
+        <p class="note">Настраивать ничего не&nbsp;нужно: включите музыку, и&nbsp;трек сам появится на&nbsp;островке.</p>
       </div>
-      <img src="assets/open-music.webp" width="474" height="246" alt="Плеер в островке: обложка, название трека, перемотка и кнопки" loading="lazy">
+      <img src="assets/open-music.webp" width="474" height="246" alt="Плеер на островке: обложка, название трека, перемотка и кнопки" loading="lazy">
     </article>
 
     <article class="feature flip">
       <div class="copy">
-        <h2>Телефон рядом</h2>
-        <p>Сообщения с&nbsp;Android-телефона появляются в&nbsp;чёлке, на&nbsp;них можно ответить с&nbsp;компьютера. Видно, кто звонит, и&nbsp;заряд телефона, а&nbsp;кнопка «Найти» заставит его зазвонить.</p>
-        <p class="note">Через бесплатное приложение KDE Connect, по&nbsp;домашнему Wi-Fi, без облака.</p>
+        <h2>Сообщения с&nbsp;телефона на&nbsp;компьютере</h2>
+        <p>Сообщения с&nbsp;Android-телефона появляются на&nbsp;островке, и&nbsp;на&nbsp;них можно ответить с&nbsp;компьютера. Видно, кто звонит и&nbsp;сколько заряда у&nbsp;телефона, а&nbsp;кнопка «Найти» заставит его зазвонить.</p>
+        <p class="note">Нужно бесплатное приложение KDE Connect на&nbsp;телефоне (есть в&nbsp;Google Play). Телефон и&nbsp;компьютер должны быть в&nbsp;одной сети Wi-Fi, сообщения идут напрямую, без облака.</p>
       </div>
       <img src="assets/open-phone.webp" width="470" height="462" alt="Вкладка «Телефон»: Galaxy на связи, сообщения из Telegram и WhatsApp" loading="lazy">
     </article>
 
+    <h2 class="sr-only">Ещё в&nbsp;Jelly</h2>
     <ul class="grid">
-      <li><h3>Календарь и&nbsp;погода</h3><p>Ближайшая встреча из&nbsp;Google или Outlook и&nbsp;напоминание за&nbsp;10 минут с&nbsp;кнопкой «Войти». Погода для вашего города.</p></li>
-      <li><h3>Фокус</h3><p>Таймер на&nbsp;15–60 минут с&nbsp;обратным отсчётом в&nbsp;чёлке. Пока идёт фокус, телефон молчит.</p></li>
-      <li><h3>Громкость и&nbsp;зарядка</h3><p>Громкость, яркость, раскладка, наушники и&nbsp;садящаяся батарея — коротко в&nbsp;чёлке, вместо системных окошек.</p></li>
+      <li><h3>Календарь и&nbsp;погода</h3><p>Ближайшая встреча из&nbsp;Google Календаря или Outlook — достаточно один раз вставить ссылку на&nbsp;календарь. За&nbsp;10&nbsp;минут напомнит, а&nbsp;кнопка «Войти» сразу откроет созвон. И&nbsp;погода для вашего города.</p></li>
+      <li><h3>Фокус</h3><p>Таймер на&nbsp;15–60&nbsp;минут с&nbsp;обратным отсчётом на&nbsp;островке. Пока идёт фокус, сообщения с&nbsp;телефона не&nbsp;всплывают.</p></li>
+      <li><h3>Вместо окошек Windows</h3><p>Громкость, яркость, язык клавиатуры, подключённые наушники и&nbsp;низкий заряд — коротко на&nbsp;островке, без стандартных всплывающих окошек.</p></li>
       <li><h3>Буфер обмена</h3><p>Последние скопированные тексты, ссылки и&nbsp;картинки с&nbsp;поиском. Пароли из&nbsp;менеджеров паролей не&nbsp;сохраняются.</p></li>
-      <li><h3>Система</h3><p>Процессор, память, заряд ноутбука и&nbsp;Bluetooth-наушников, проверка скорости интернета.</p></li>
-      <li><h3>Характер</h3><p>Глаза Jelly показывают настроение: слушает музыку, радуется, спит ночью. Кликните — подмигнёт.</p></li>
+      <li><h3>Система</h3><p>Чем занят компьютер, заряд ноутбука и&nbsp;беспроводных наушников, проверка скорости интернета.</p></li>
+      <li><h3>Характер</h3><p>Глаза Jelly показывают настроение: радуется музыке, засыпает ночью. Кликните — подмигнёт.</p></li>
     </ul>
-  </section>
-
-  <section class="features dev" id="dev">
-    <header class="dev-head">
-      <p class="kicker">Для программистов</p>
-      <h2>Следит за Claude Code и&nbsp;Codex</h2>
-      <p>Если на&nbsp;компьютере стоит Claude Code или Codex, Jelly сам включает режим для разработчика. Остальным эти функции не&nbsp;мешают.</p>
-    </header>
-    <article class="feature">
-      <div class="copy">
-        <h3 class="h-sub">Видно, что делает агент</h3>
-        <p>Какой файл правит, какую команду запускает и&nbsp;сколько уже работает. Если агент ведёт план, в&nbsp;чёлке видно «2/4», а&nbsp;при наведении — все шаги.</p>
-        <p class="note">Можно «шепнуть» уточнение, не&nbsp;останавливая работу, и&nbsp;поставить следующее задание в&nbsp;очередь.</p>
-      </div>
-      <img src="assets/open-agent.webp" width="474" height="460" alt="Открытый островок: задача Claude Code, план из четырёх шагов, поле «Шепнуть Claude»" loading="lazy">
-    </article>
-
-    <article class="feature flip">
-      <div class="copy">
-        <h3 class="h-sub">Разрешения прямо в&nbsp;чёлке</h3>
-        <p>Когда Claude Code просит запустить команду, островок раскрывается сам: «Разрешить», «Всегда» или «Запретить». Не&nbsp;нужно искать окно терминала.</p>
-        <p class="note">Пока агент ждёт, <kbd>Ctrl+Shift+Y</kbd> разрешает, <kbd>Ctrl+Shift+N</kbd> запрещает. Вопрос по&nbsp;экрану — <kbd>Ctrl+Shift+Space</kbd>, отвечает Claude или Codex по&nbsp;вашей подписке.</p>
-      </div>
-      <img src="assets/open-permission.webp" width="474" height="240" alt="Запрос разрешения: запустить команду npm test, кнопки Разрешить, Всегда, Запретить" loading="lazy">
-    </article>
   </section>
 
   <section class="install" id="install">
     <h2>Установка</h2>
     <ol>
-      <li><b>Скачайте</b> установщик кнопкой выше и&nbsp;запустите его. Jelly поставится за&nbsp;пару секунд и&nbsp;появится у&nbsp;верхнего края экрана.</li>
-      <li>
-        <b>Если Windows покажет синее окно «Windows защитила ваш компьютер»</b>, нажмите «Подробнее», затем «Выполнить в&nbsp;любом случае». Так Windows встречает программы, у&nbsp;которых нет платного сертификата издателя.
-        <!-- A sketch of the SmartScreen window: where to click, in order. -->
-        <div class="smartscreen" role="img" aria-label="Схема окна: сначала ссылка «Подробнее», затем кнопка «Выполнить в любом случае»">
+      <li><b>Скачайте</b> Jelly и&nbsp;откройте скачанный файл. Установка займёт пару секунд, и&nbsp;Jelly появится вверху экрана.</li>
+      <li id="warnings">
+        <b>Если браузер или Windows предупредят — это нормально.</b> Jelly — бесплатная программа одного разработчика, без платного сертификата Microsoft, а&nbsp;к&nbsp;новым программам Windows относится осторожно. Вирусов она не&nbsp;нашла, она просто ещё не&nbsp;знает Jelly.
+        <ul class="steps">
+          <li><b>Браузер пишет, что файл «обычно не&nbsp;скачивают»</b>. В&nbsp;Edge: «…» рядом с&nbsp;файлом → «Сохранить» → «Показать больше» → «Всё равно сохранить». В&nbsp;Chrome: «Сохранить».</li>
+          <li><b>Синее окно «Windows защитила ваш компьютер»</b>: нажмите «Подробнее», затем «Выполнить в&nbsp;любом случае».</li>
+        </ul>
+        <!-- A sketch of the SmartScreen window: where to click, in order. The steps above say the same. -->
+        <div class="smartscreen" aria-hidden="true">
           <div class="ss-win">
             <b>Windows защитила ваш компьютер</b>
             <p>Фильтр SmartScreen предотвратил запуск неопознанного приложения…</p>
@@ -124,49 +124,79 @@
         </div>
         <p class="warn">Скачивайте Jelly только с&nbsp;этого сайта или со&nbsp;<a href="https://github.com/SAFA-254/jelly-releases/releases">страницы версий на&nbsp;GitHub</a>.</p>
       </li>
-      <li><b>Наведите курсор на&nbsp;островок</b> вверху экрана — он раскроется. Правый клик по&nbsp;значку Jelly в&nbsp;трее открывает настройки. Дальше Jelly обновляется сам.</li>
+      <li><b>Наведите курсор на&nbsp;островок</b> вверху экрана — он раскроется. Настройки — правый клик по&nbsp;значку Jelly у&nbsp;часов на&nbsp;панели задач (если значка не&nbsp;видно, нажмите стрелку&nbsp;^). Дальше Jelly обновляется сам.</li>
     </ol>
-    <a class="btn ghost" id="download2" href="https://github.com/SAFA-254/jelly-releases/releases/latest">Скачать для Windows</a>
+  </section>
+
+  <section class="features dev" id="dev">
+    <header class="dev-head">
+      <p class="kicker">Для программистов</p>
+      <h2>Следит за&nbsp;Claude&nbsp;Code и&nbsp;Codex</h2>
+      <p>Если на&nbsp;компьютере есть Claude&nbsp;Code или Codex, Jelly сам включит режим для разработчика (выключается в&nbsp;меню значка). Если их нет, вы этого режима не&nbsp;увидите.</p>
+    </header>
+    <article class="feature">
+      <div class="copy">
+        <h3 class="h-sub">Видно, что делает агент</h3>
+        <p>Какой файл правит, какую команду запускает и&nbsp;сколько уже работает. Если агент ведёт план, на&nbsp;островке видно «2/4», а&nbsp;при наведении — все шаги. Можно «шепнуть» уточнение, не&nbsp;останавливая работу, и&nbsp;поставить следующее задание в&nbsp;очередь.</p>
+        <p class="note">Когда Claude&nbsp;Code просит запустить команду, островок раскрывается сам: «Разрешить», «Всегда» или «Запретить». Пока агент ждёт, <kbd>Ctrl+Shift+Y</kbd> разрешает, <kbd>Ctrl+Shift+N</kbd> запрещает. «Спросить про экран»&nbsp;— <kbd>Ctrl+Shift+Space</kbd>, отвечает Claude или Codex по&nbsp;вашей подписке.</p>
+      </div>
+      <img src="assets/open-agent.webp" width="474" height="460" alt="Открытый островок: задача Claude Code, план из четырёх шагов, поле «Шепнуть Claude»" loading="lazy">
+    </article>
   </section>
 
   <section class="faq" id="faq">
     <h2>Вопросы</h2>
-    <details><summary>Нужен ли Claude Code или Codex?</summary><p>Нет. Музыка, телефон, календарь, погода, фокус, буфер обмена и&nbsp;система работают без них. Функции для агентов появляются, только если они установлены.</p></details>
-    <details><summary>Это платно?</summary><p>Нет, Jelly бесплатный и&nbsp;без рекламы.</p></details>
-    <details><summary>Сколько он ест памяти и&nbsp;батареи?</summary><p>В&nbsp;покое Jelly почти не&nbsp;нагружает процессор: глаза моргают короткими сериями, на&nbsp;батарее свечение под музыку обновляется реже. Если хочется ещё легче, в&nbsp;настройках выберите материал «Сплошной».</p></details>
-    <details><summary>Как проверить, что скачанный файл настоящий?</summary><p>Самое простое — скачивать только с&nbsp;этого сайта. Для тех, кто хочет проверить сам: у&nbsp;каждого файла есть «отпечаток» SHA-256 — длинная строка, которая меняется, если в&nbsp;файле изменить хоть один байт. Это не&nbsp;ключ и&nbsp;не&nbsp;пароль, вводить его никуда не&nbsp;нужно. В&nbsp;PowerShell выполните <code>Get-FileHash .\Jelly-*.exe</code> в&nbsp;папке загрузок: строка должна совпасть с&nbsp;этой.</p><p class="sha" id="sha" hidden><code id="sha-value"></code></p></details>
-    <details><summary>Обновления безопасны?</summary><p>Каждое обновление подписано ключом автора. Jelly проверяет подпись и&nbsp;не&nbsp;ставит ничего без неё.</p></details>
-    <details><summary>Как удалить?</summary><p>Параметры Windows → Приложения → Jelly → Удалить. Настройки остаются в&nbsp;папке <code>%APPDATA%\Jelly</code>, её можно удалить вручную.</p></details>
-    <details><summary>А&nbsp;на&nbsp;английском?</summary><p>Да. Jelly говорит на&nbsp;языке Windows: по-русски или по-английски. Переключить можно в&nbsp;трее: правый клик по&nbsp;значку → «Язык · Language».</p></details>
+    <details><summary>Это платно?</summary><p>Нет, Jelly бесплатный, без рекламы и&nbsp;без регистрации.</p></details>
+    <details><summary>Почему Windows предупреждает об&nbsp;опасности?</summary><p>Windows доверяет программам, подписанным сертификатом Microsoft за&nbsp;сотни долларов в&nbsp;год, — у&nbsp;Jelly его пока нет. Предупреждение значит «Windows ещё не&nbsp;знает эту программу», а&nbsp;не&nbsp;«нашла вирус». Обновления Jelly подписаны отдельно, ключом автора: без этой подписи Jelly их не&nbsp;устанавливает.</p></details>
+    <details><summary>А&nbsp;с&nbsp;iPhone работает?</summary><p>Сообщения и&nbsp;звонки — только с&nbsp;Android: им нужно приложение KDE Connect. Всё остальное работает вообще без телефона.</p></details>
+    <details><summary>Не&nbsp;мешает играм и&nbsp;фильмам?</summary><p>Нет. Когда игра или видео открыты на&nbsp;весь экран, островок прячется. Это можно выключить: правый клик по&nbsp;значку Jelly → «Прятаться в&nbsp;играх и&nbsp;полноэкранных окнах». Островок живёт на&nbsp;основном мониторе.</p></details>
+    <details><summary>Не&nbsp;тормозит ли компьютер и&nbsp;не&nbsp;сажает ли батарею?</summary><p>Почти нет: в&nbsp;покое Jelly почти ничего не&nbsp;делает, а&nbsp;от&nbsp;батареи анимации обновляются реже. Если компьютер слабый, в&nbsp;настройках выберите материал «Сплошное».</p></details>
+    <details><summary>А&nbsp;на&nbsp;английском?</summary><p>Да. Jelly говорит на&nbsp;языке Windows: по-русски или по-английски. Переключить: правый клик по&nbsp;значку Jelly → «Язык · Language».</p></details>
+    <details><summary>Нужен&nbsp;ли Claude&nbsp;Code или Codex?</summary><p>Нет. Музыка, телефон, календарь, погода, фокус, буфер обмена и&nbsp;система работают без них. Режим для разработчика включается, только если на&nbsp;компьютере есть Claude&nbsp;Code или Codex.</p></details>
+    <details><summary>Как убедиться, что файл не&nbsp;подменили?</summary><p>Скачивайте только по&nbsp;кнопке на&nbsp;этом сайте — этого достаточно. Если хотите проверить сами: у&nbsp;каждого файла есть «отпечаток» SHA-256, длинная строка, которая меняется, если в&nbsp;файле изменить хоть один байт. Это не&nbsp;ключ и&nbsp;не&nbsp;пароль, вводить его никуда не&nbsp;нужно. Откройте папку «Загрузки», правый клик по&nbsp;пустому месту → «Открыть в&nbsp;Терминале», введите <code>Get-FileHash .\Jelly-*.exe</code> и&nbsp;сравните результат с&nbsp;отпечатком ниже или на&nbsp;<a href="https://github.com/SAFA-254/jelly-releases/releases/latest">странице версии на&nbsp;GitHub</a>.</p><p class="sha" id="sha" hidden><code id="sha-value"></code></p></details>
+    <details><summary>Как удалить?</summary><p>Пуск → Параметры → Приложения → найдите Jelly → «Удалить». Настройки останутся на&nbsp;компьютере; чтобы стереть и&nbsp;их, вставьте <code>%APPDATA%\Jelly</code> в&nbsp;адресную строку Проводника и&nbsp;удалите эту папку.</p></details>
     <details><summary>А&nbsp;на&nbsp;Mac?</summary><p>Пока нет. Jelly работает на&nbsp;Windows 10 и&nbsp;11.</p></details>
+  </section>
+
+  <section class="final" data-cta>
+    <div class="notch small" data-mood="idle" aria-hidden="true">
+      <svg class="face" viewBox="0 0 24 24"><g class="e e-open"><rect x="6.1" y="7.6" width="3.9" height="8.8" rx="1.95"/><rect x="14" y="7.6" width="3.9" height="8.8" rx="1.95"/></g></svg>
+    </div>
+    <h2>Попробуйте Jelly</h2>
+    <a class="btn" id="download2" data-download href="https://github.com/SAFA-254/jelly-releases/releases/latest">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+      Скачать для Windows
+    </a>
+    <p class="meta">Бесплатно · Windows 10 и&nbsp;11</p>
   </section>
 
   <section class="faq privacy" id="privacy">
     <h2>Приватность</h2>
-    <p>Jelly не&nbsp;собирает статистику и&nbsp;не&nbsp;отправляет автору ничего о&nbsp;вас или вашем компьютере. История, дела и&nbsp;настройки хранятся только на&nbsp;компьютере, буфер обмена — только в&nbsp;памяти, до&nbsp;выхода из&nbsp;программы.</p>
-    <p>В&nbsp;сеть Jelly обращается только сюда:</p>
+    <p>Jelly не&nbsp;собирает статистику и&nbsp;не&nbsp;отправляет автору ничего о&nbsp;вас или вашем компьютере. История, список дел и&nbsp;настройки хранятся только на&nbsp;вашем компьютере. Скопированное Jelly держит в&nbsp;памяти и&nbsp;забывает после выхода.</p>
+    <p>Jelly выходит в&nbsp;интернет только для этого:</p>
     <ul>
-      <li><b>GitHub</b> — проверка обновлений, раз в&nbsp;несколько часов.</li>
-      <li><b>lrclib.net</b> — текст песни: название, исполнитель и&nbsp;длина трека, который играет. Выключается в&nbsp;трее.</li>
-      <li><b>Open-Meteo</b> — погода для города из&nbsp;настроек.</li>
-      <li><b>Ваш календарь</b> — по&nbsp;ссылке, которую вы сами указали.</li>
-      <li><b>Cloudflare</b> — проверка скорости интернета, только по&nbsp;кнопке.</li>
+      <li><b>Сервер обновлений Jelly</b> (updates.safaraly.dev)&nbsp;— проверка обновлений раз в&nbsp;4&nbsp;часа.</li>
+      <li><b>lrclib.net</b>&nbsp;— текст песни: название, исполнитель и&nbsp;длина трека, который играет. Можно выключить: правый клик по&nbsp;значку Jelly → «Что показывать» → «Текст песен».</li>
+      <li><b>Open-Meteo</b>&nbsp;— погода для города из&nbsp;настроек.</li>
+      <li><b>Ваш календарь</b> (Google, Outlook)&nbsp;— по&nbsp;ссылке, которую вы вставили в&nbsp;настройках.</li>
+      <li><b>Cloudflare</b>&nbsp;— проверка скорости интернета, только по&nbsp;кнопке.</li>
     </ul>
-    <p>Телефон связывается с&nbsp;компьютером напрямую по&nbsp;вашему Wi-Fi, без облака и&nbsp;только после подтверждения на&nbsp;обоих устройствах. Вопросы по&nbsp;экрану (режим для разработчика) отправляют снимок окна в&nbsp;Claude Code или Codex под вашим аккаунтом — только когда вы сами спрашиваете.</p>
-    <p class="note">Jelly распространяется бесплатно и&nbsp;«как есть», без гарантий. Устанавливая программу, вы соглашаетесь с&nbsp;этим.</p>
+    <p>Телефон связывается с&nbsp;компьютером напрямую по&nbsp;вашему Wi-Fi, без облака и&nbsp;только после подтверждения на&nbsp;обоих устройствах. «Спросить про экран» (режим для разработчика) отправляет снимок окна или выделенной области в&nbsp;Claude&nbsp;Code или Codex через ваш аккаунт&nbsp;— только когда вы сами спрашиваете.</p>
+    <p class="note">Jelly бесплатный и&nbsp;поставляется «как есть», без гарантий. Устанавливая его, вы с&nbsp;этим соглашаетесь.</p>
   </section>
 
   <section class="faq help" id="help">
     <h2>Помощь</h2>
-    <p>Нашли ошибку или есть идея — напишите на&nbsp;<a href="https://github.com/SAFA-254/jelly-releases/issues/new">странице обсуждений Jelly</a> (нужен аккаунт GitHub). Если Jelly ведёт себя странно: правый клик по&nbsp;значку в&nbsp;трее → «Помощь» → «Сохранить отчёт для поддержки», и&nbsp;приложите этот файл.</p>
+    <p>Нашли ошибку или есть идея&nbsp;— напишите на&nbsp;<a href="https://github.com/SAFA-254/jelly-releases/issues/new">странице обсуждений Jelly</a> (нужен аккаунт GitHub). Если Jelly ведёт себя странно, сохраните отчёт: правый клик по&nbsp;значку Jelly → «Помощь» → «Сохранить отчёт для поддержки»&nbsp;— и&nbsp;приложите файл к&nbsp;сообщению. В&nbsp;отчёте только последние события островка и&nbsp;его состояние.</p>
   </section>
 </main>
 
 <footer class="foot">
   <span class="eyes-mini" aria-hidden="true"><i></i><i></i></span>
-  <span>Jelly · <a href="https://github.com/SAFA-254/jelly-releases/releases">все версии</a> · <a href="#privacy">приватность</a> · <a href="#help">помощь</a> · <a href="en/" hreflang="en" lang="en" data-lang="en">in English</a></span>
+  <span>Jelly · <a href="https://github.com/SAFA-254/jelly-releases/releases">все версии</a> · <a href="#privacy">приватность</a> · <a href="#help">помощь</a> · <a class="nw" href="en/" hreflang="en" lang="en" data-lang="en">in English</a></span>
 </footer>
 
-<script src="site.js?v=397ebee" defer></script>
+<script src="lang.js?v=w1" defer></script>
+<script src="site.js?v=w1" defer></script>
 </body>
 </html>
