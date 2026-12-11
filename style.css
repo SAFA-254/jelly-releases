@@ -116,15 +116,6 @@ details p a { color: var(--fg); }
 .features.dev .feature:first-of-type { border-top: 0; }
 
 /* a sketch of the SmartScreen window: where to click, in order */
-.smartscreen { margin: 16px 0 14px; }
-.ss-win { max-width: 420px; padding: 18px 20px; border-radius: 14px; background: #10305a; color: #fff; font-size: 14px; }
-.ss-win b { display: block; font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-.ss-win p { margin: 0 0 10px; color: rgba(255, 255, 255, .75); }
-.ss-link { text-decoration: underline; position: relative; }
-.ss-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
-.ss-btn { padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .6); position: relative; }
-.ss-hit { outline: 2px solid #fff; outline-offset: 2px; }
-.ss-win i { position: absolute; top: -12px; right: -16px; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #000; font: 700 12px/20px var(--f-ui); text-align: center; font-style: normal; }
 .install li p { margin: 8px 0 0; font-size: 14px; }
 .sha code { word-break: break-all; }
 code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--fg); }
