@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css?v=w2">
+<link rel="stylesheet" href="../style.css?v=w3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jelly","url":"https://jelly.safaraly.dev/en/",
  "description":"A free Dynamic Island for Windows 10 and 11: now playing with synced lyrics, Android notifications and calls, calendar, weather and a focus timer.",
@@ -46,25 +46,31 @@
 
 <main>
   <section class="hero">
-    <!-- A live copy of the closed island: the eyes change with what Jelly is showing. -->
-    <div class="notch" id="notch" data-mood="music" aria-hidden="true">
-      <svg class="face" viewBox="0 0 24 24">
-        <g class="e e-open"><rect x="6.1" y="7.6" width="3.9" height="8.8" rx="1.95"/><rect x="14" y="7.6" width="3.9" height="8.8" rx="1.95"/></g>
-        <g class="e e-wide"><rect x="5.7" y="6.6" width="4.7" height="10.6" rx="2.35"/><rect x="13.6" y="6.6" width="4.7" height="10.6" rx="2.35"/></g>
-        <path class="e e-happy" d="M5.7 13.8 Q8.1 9.8 10.5 13.8 M13.5 13.8 Q15.9 9.8 18.3 13.8"/>
-      </svg>
-      <span class="n-text"><b id="n-who">Night City</b> <span id="n-what">Rays</span></span>
-      <span class="n-val" id="n-val">1:15</span>
+    <div class="hero-copy">
+      <h1>A&nbsp;Dynamic Island for&nbsp;your Windows&nbsp;PC</h1>
+      <p class="lead">Jelly sits at the top of your screen, like the Dynamic Island on an&nbsp;iPhone. See what’s playing, who texted and when your next call is. Hover over it to open the player, your calendar or a&nbsp;timer.</p>
+      <div class="cta" data-cta>
+        <a class="btn" id="download" data-download href="https://github.com/SAFA-254/jelly-releases/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
+          Download for Windows
+        </a>
+        <p class="meta">Free · Windows 10 &amp; 11 · <span id="version">latest version</span></p>
+      </div>
     </div>
-
-    <h1>A&nbsp;Dynamic Island for&nbsp;your Windows&nbsp;PC</h1>
-    <p class="lead">Jelly sits at the top of your screen, like the Dynamic Island on an&nbsp;iPhone. See what’s playing, who texted and when your next call is. Hover over it to open the player, your calendar or a&nbsp;timer.</p>
-    <div class="cta" data-cta>
-      <a class="btn" id="download" data-download href="https://github.com/SAFA-254/jelly-releases/releases/latest">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>
-        Download for Windows
-      </a>
-      <p class="meta">Free · Windows 10 &amp; 11 · <span id="version">latest version</span></p>
+    <!-- A desktop with Jelly on it. On a wide screen it is a monitor and the island opens on hover; on a phone only the island shows. -->
+    <div class="screen" aria-hidden="true">
+      <!-- A live copy of the closed island: the eyes change with what Jelly is showing. -->
+      <div class="notch" id="notch" data-mood="music" aria-hidden="true">
+        <svg class="face" viewBox="0 0 24 24">
+          <g class="e e-open"><rect x="6.1" y="7.6" width="3.9" height="8.8" rx="1.95"/><rect x="14" y="7.6" width="3.9" height="8.8" rx="1.95"/></g>
+          <g class="e e-wide"><rect x="5.7" y="6.6" width="4.7" height="10.6" rx="2.35"/><rect x="13.6" y="6.6" width="4.7" height="10.6" rx="2.35"/></g>
+          <path class="e e-happy" d="M5.7 13.8 Q8.1 9.8 10.5 13.8 M13.5 13.8 Q15.9 9.8 18.3 13.8"/>
+        </svg>
+        <span class="n-text"><b id="n-who">Night City</b> <span id="n-what">Rays</span></span>
+        <span class="n-val" id="n-val">1:15</span>
+      </div>
+      <img class="screen-open" src="../assets/en/open-music.webp" alt="" width="474" height="246" loading="lazy" decoding="async">
+      <p class="screen-hint">Hover over the island</p>
     </div>
   </section>
 
@@ -188,7 +194,7 @@
   <span>Jelly · <a href="https://github.com/SAFA-254/jelly-releases/releases">all versions</a> · <a href="#privacy">privacy</a> · <a href="#help">help</a> · <a class="nw" href="../" hreflang="ru" lang="ru" data-lang="ru">по-русски</a></span>
 </footer>
 
-<script src="../lang.js?v=w2" defer></script>
-<script src="../site.js?v=w2" defer></script>
+<script src="../lang.js?v=w3" defer></script>
+<script src="../site.js?v=w3" defer></script>
 </body>
 </html>
