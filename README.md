@@ -1,6 +1,6 @@
 # Jelly
 
-Островок для Windows: следит за Claude Code и Codex, спрашивает разрешения прямо в чёлке, показывает музыку и уведомления с телефона.
+Островок для Windows: следит за ИИ-агентами (Claude Code, Codex, Cursor, Antigravity, OpenCode), спрашивает разрешения прямо в чёлке, показывает музыку и уведомления с телефона.
 
 **Скачать:** [jelly.safaraly.dev](https://jelly.safaraly.dev) или в [Releases](https://github.com/SAFA-254/jelly-releases/releases/latest) — файл `Jelly-<версия>-x64.exe`.
 

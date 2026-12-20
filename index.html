@@ -128,14 +128,14 @@
   <section class="features dev" id="dev">
     <header class="dev-head">
       <p class="kicker">Для программистов</p>
-      <h2>Следит за&nbsp;Claude&nbsp;Code и&nbsp;Codex</h2>
-      <p>Если на&nbsp;компьютере есть Claude&nbsp;Code или Codex, Jelly сам включит режим для разработчика (выключается в&nbsp;меню значка). Если их нет, вы этого режима не&nbsp;увидите.</p>
+      <h2>Следит за&nbsp;ИИ-агентами</h2>
+      <p>Claude&nbsp;Code, Codex, Cursor, Antigravity и&nbsp;OpenCode. Если что-то из&nbsp;них есть на&nbsp;компьютере, Jelly сам включит режим для разработчика (выключается в&nbsp;меню значка), а&nbsp;подключить агента можно одним нажатием. Если их нет, вы этого режима не&nbsp;увидите.</p>
     </header>
     <article class="feature">
       <div class="copy">
         <h3 class="h-sub">Видно, что делает агент</h3>
         <p>Какой файл правит, какую команду запускает и&nbsp;сколько уже работает. Если агент ведёт план, на&nbsp;островке видно «2/4», а&nbsp;при наведении — все шаги. Можно «шепнуть» уточнение, не&nbsp;останавливая работу, и&nbsp;поставить следующее задание в&nbsp;очередь.</p>
-        <p class="note">Когда Claude&nbsp;Code просит запустить команду, островок раскрывается сам: «Разрешить», «Всегда» или «Запретить». Пока агент ждёт, <kbd>Ctrl+Shift+Y</kbd> разрешает, <kbd>Ctrl+Shift+N</kbd> запрещает. «Спросить про экран»&nbsp;— <kbd>Ctrl+Shift+Space</kbd>, отвечает Claude или Codex по&nbsp;вашей подписке.</p>
+        <p class="note">Когда Claude&nbsp;Code, Codex или OpenCode просит запустить команду, островок раскрывается сам: «Разрешить», «Всегда» или «Запретить». Cursor и&nbsp;Antigravity островок показывает и&nbsp;звенит, когда они закончили, а&nbsp;разрешения они спрашивают в&nbsp;своём окне. Пока агент ждёт, <kbd>Ctrl+Shift+Y</kbd> разрешает, <kbd>Ctrl+Shift+N</kbd> запрещает. «Спросить про экран»&nbsp;— <kbd>Ctrl+Shift+Space</kbd>, отвечает Claude или Codex по&nbsp;вашей подписке.</p>
       </div>
       <img src="assets/open-agent.webp" width="474" height="460" alt="Открытый островок: задача Claude Code, план из четырёх шагов, поле «Шепнуть Claude»" loading="lazy">
     </article>
@@ -149,7 +149,7 @@
     <details><summary>Не&nbsp;мешает играм и&nbsp;фильмам?</summary><p>Нет. Когда игра или видео открыты на&nbsp;весь экран, островок прячется. Это можно выключить: правый клик по&nbsp;значку Jelly → «Прятаться в&nbsp;играх и&nbsp;полноэкранных окнах». Островок живёт на&nbsp;основном мониторе.</p></details>
     <details><summary>Не&nbsp;тормозит ли компьютер и&nbsp;не&nbsp;сажает ли батарею?</summary><p>Почти нет: в&nbsp;покое Jelly почти ничего не&nbsp;делает, а&nbsp;от&nbsp;батареи анимации обновляются реже. Если компьютер слабый, в&nbsp;настройках выберите материал «Сплошное».</p></details>
     <details><summary>А&nbsp;на&nbsp;английском?</summary><p>Да. Jelly говорит на&nbsp;языке Windows: по-русски или по-английски. Переключить: на&nbsp;островке «Ещё» → «Настройки» → «Язык · Language».</p></details>
-    <details><summary>Нужен&nbsp;ли Claude&nbsp;Code или Codex?</summary><p>Нет. Музыка, телефон, календарь, погода, фокус, буфер обмена и&nbsp;система работают без них. Режим для разработчика включается, только если на&nbsp;компьютере есть Claude&nbsp;Code или Codex.</p></details>
+    <details><summary>Нужен&nbsp;ли ИИ-агент?</summary><p>Нет. Музыка, телефон, календарь, погода, фокус, буфер обмена и&nbsp;система работают без него. Режим для разработчика включается, только если на&nbsp;компьютере есть Claude&nbsp;Code, Codex, Cursor, Antigravity или OpenCode.</p></details>
     <details><summary>Как убедиться, что файл не&nbsp;подменили?</summary><p>Скачивайте только по&nbsp;кнопке на&nbsp;этом сайте — этого достаточно. Если хотите проверить сами: у&nbsp;каждого файла есть «отпечаток» SHA-256, длинная строка, которая меняется, если в&nbsp;файле изменить хоть один байт. Это не&nbsp;ключ и&nbsp;не&nbsp;пароль, вводить его никуда не&nbsp;нужно. Откройте папку «Загрузки», правый клик по&nbsp;пустому месту → «Открыть в&nbsp;Терминале», введите <code>Get-FileHash .\Jelly-*.exe</code> и&nbsp;сравните результат с&nbsp;отпечатком ниже или на&nbsp;<a href="https://github.com/SAFA-254/jelly-releases/releases/latest">странице версии на&nbsp;GitHub</a>.</p><p class="sha" id="sha" hidden><code id="sha-value"></code></p></details>
     <details><summary>Как удалить?</summary><p>Пуск → Параметры → Приложения → найдите Jelly → «Удалить». Настройки останутся на&nbsp;компьютере; чтобы стереть и&nbsp;их, вставьте <code>%APPDATA%\Jelly</code> в&nbsp;адресную строку Проводника и&nbsp;удалите эту папку.</p></details>
     <details><summary>А&nbsp;на&nbsp;Mac?</summary><p>Пока нет. Jelly работает на&nbsp;Windows 10 и&nbsp;11.</p></details>
