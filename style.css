@@ -35,8 +35,8 @@ kbd { font: 600 .85em var(--f-ui); padding: 1px 6px; border-radius: 6px; backgro
 .eyes-mini i { width: 5px; height: 11px; border-radius: 3px; background: var(--eye); box-shadow: 0 0 4px rgba(244, 244, 248, .6); }
 
 /* ---------- hero ---------- */
-.hero { max-width: var(--w); margin: 0 auto; padding: 56px 24px 72px; text-align: center; }
-h1 { font: 600 clamp(34px, 5.6vw, 60px)/1.08 var(--f-display); letter-spacing: -.02em; margin: 56px 0 20px; }
+.hero { max-width: var(--w); margin: 0 auto; padding: 150px 24px 120px; text-align: center; }
+h1 { font: 600 clamp(34px, 5.6vw, 64px)/1.06 var(--f-display); letter-spacing: -.025em; margin: 0 0 22px; }
 .lead { max-width: 640px; margin: 0 auto; font-size: clamp(16px, 2vw, 19px); color: var(--dim); }
 .cta { margin-top: 36px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; background: #fff; color: #000; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform .2s var(--spring), background .2s; }
@@ -68,34 +68,6 @@ h1 { font: 600 clamp(34px, 5.6vw, 60px)/1.08 var(--f-display); letter-spacing: -
 .n-val { color: var(--dim); font-variant-numeric: tabular-nums; transition: opacity .2s; }
 .notch.small .n-text, .notch.small .n-val { opacity: 0; }
 .notch.fade .n-text, .notch.fade .n-val { opacity: 0; }
-
-/* ---------- the desktop in the hero ---------- */
-/* On a phone: only the island, above the heading. On a wide screen: a monitor next to the text,
-   with the island at its top edge; hovering it opens the real panel, as Jelly does. */
-.hero { display: flex; flex-direction: column; }
-.screen { display: flex; flex-direction: column; align-items: center; order: -1; }
-#version { white-space: nowrap; }
-.screen-open, .screen-hint { display: none; }
-@media (min-width: 1024px) {
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 64px; align-items: center; text-align: left; padding: 72px 24px 112px; }
-  .hero h1 { margin-top: 0; font-size: clamp(40px, 3.7vw, 54px); }
-  .hero h1 br { display: none; }
-  .hero .lead { margin: 0; }
-  .hero .cta { align-items: flex-start; }
-  .screen { order: 0; position: relative; aspect-ratio: 16 / 10; padding-top: 12px; border-radius: 16px; margin-bottom: 36px;
-    background: radial-gradient(70% 70% at 80% 90%, rgba(126, 84, 196, .32), transparent 70%), radial-gradient(60% 60% at 12% 18%, rgba(70, 112, 186, .26), transparent 70%), #0d0f15;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 0 0 9px #101116, 0 0 0 10px rgba(255, 255, 255, .07), 0 40px 90px rgba(0, 0, 0, .65); }
-  .screen::after { content: ""; position: absolute; left: 50%; bottom: -44px; width: 130px; height: 34px; transform: translateX(-50%);
-    background: linear-gradient(#17181d, #0d0e11); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
-  .screen .notch { width: 300px; height: 44px; font-size: 14px; transition: width .5s var(--spring), opacity .2s; }
-  .screen .notch.small { width: 110px; }
-  .screen-open { display: block; position: absolute; top: 12px; left: 50%; width: 78%; border-radius: 22px; opacity: 0; pointer-events: none;
-    transform: translateX(-50%) scale(.6, .2); transform-origin: top center; transition: transform .45s var(--spring), opacity .2s; }
-  .screen:hover .screen-open { opacity: 1; transform: translateX(-50%) scale(1); }
-  .screen:hover .notch { opacity: 0; }
-  .screen-hint { display: block; position: absolute; bottom: 14px; margin: 0; font-size: 13px; color: var(--faint); transition: opacity .2s; }
-  .screen:hover .screen-hint { opacity: 0; }
-}
 
 /* ---------- video ---------- */
 .video { max-width: 900px; margin: 0 auto 96px; padding: 0 24px; }
@@ -137,11 +109,10 @@ details p a { color: var(--fg); }
 
 /* for programmers: a block of its own after the features everyone gets */
 .features.dev { padding-bottom: 48px; }
-.dev-head { padding: 72px 0 8px; border-top: 1px solid var(--line); max-width: 640px; }
-.dev-head p { color: var(--dim); font-size: 17px; margin: 0; }
-.dev-head .kicker { color: var(--faint); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
-.h-sub { font: 600 22px/1.2 var(--f-display); margin: 0 0 12px; }
-.features.dev .feature:first-of-type { border-top: 0; }
+.features.dev .feature { padding-top: 88px; }
+.kicker { color: var(--faint); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+.copy p.kicker { font-size: 13px; color: var(--faint); }
+.copy p.intro { color: var(--fg); }
 
 /* a sketch of the SmartScreen window: where to click, in order */
 .install li p { margin: 8px 0 0; font-size: 14px; }
@@ -152,25 +123,27 @@ code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; color: var
 /* privacy and help: plain text */
 .privacy, .help { padding-bottom: 72px; }
 .privacy p, .help p, .privacy li { color: var(--dim); }
-.privacy ul { padding-left: 20px; margin: 0 0 16px; }
-.privacy li { margin-bottom: 6px; }
+.net { list-style: none; padding: 0; margin: 4px 0 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.net li { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; }
+.net li b { display: block; margin-bottom: 2px; }
 .privacy li b, .help a, .privacy a { color: var(--fg); }
 .privacy .note { color: var(--faint); font-size: 14px; }
 
 @media (max-width: 760px) {
   .meta, .foot { font-size: 14px; }
   .top nav a:not(.lang) { display: none; }
-  .hero { padding-top: 32px; }
+  .hero { padding-top: 84px; padding-bottom: 88px; }
+  .net { grid-template-columns: 1fr; }
+  .brand { visibility: hidden; }
   h1 br { display: none; }
   .feature { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; }
   .feature.flip .copy { order: 0; }
   .grid { grid-template-columns: 1fr; }
-  .notch { width: 300px; }
-  .dev-head { padding-top: 48px; }
+  .features.dev .feature { padding-top: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media (max-width: 300px) { .btn { white-space: normal; } }
 
@@ -178,7 +151,8 @@ code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; color: var
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* the other language, offered in one line (lang.js) */
-.lang-bar { margin: 0; padding: 10px 48px 10px 16px; text-align: center; font-size: 14px; color: var(--dim); background: var(--surface); border-bottom: 1px solid var(--line); position: relative; }
+.lang-bar { position: fixed; z-index: 30; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 10px 52px 10px 18px; border-radius: 999px; text-align: center; font-size: 14px; color: var(--dim); background: #16171b; box-shadow: inset 0 0 0 1px var(--line), 0 12px 32px rgba(0, 0, 0, .6); }
+.lang-bar[hidden] { display: none; }
 .lang-bar a { color: var(--fg); font-weight: 600; }
 .lang-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: none; color: var(--dim); font-size: 20px; cursor: pointer; border-radius: 50%; }
 .lang-x:hover { color: var(--fg); }
@@ -202,3 +176,52 @@ code { font: .9em ui-monospace, "Cascadia Mono", Consolas, monospace; color: var
 .final h2 { margin: 12px 0 4px; }
 .final .notch { width: 120px; }
 .final .notch .face { margin: 0 auto; }
+
+/* ---------- Jelly at the top edge of the window ---------- */
+/* The closed notch as in the app: black, a flat top against the edge, round bottom corners and
+   small "ears" where it meets the edge. Only on the site, a hairline rim: on a black page it
+   would otherwise vanish. */
+.isle { position: fixed; z-index: 20; top: 0; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.notch.top { position: relative; height: 40px; width: 300px; max-width: calc(100vw - 150px); border-radius: 0 0 14px 14px; padding: 0 16px 0 10px; gap: 10px; font-size: 14px; overflow: visible;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .1), 1px 0 0 rgba(255, 255, 255, .06), -1px 0 0 rgba(255, 255, 255, .06);
+  transition: width .5s var(--spring), opacity .2s; cursor: pointer; }
+.notch.top::before, .notch.top::after { content: ""; position: absolute; top: 0; width: 10px; height: 10px; pointer-events: none; }
+.notch.top::before { right: 100%; background: radial-gradient(circle at 0 100%, transparent 9.5px, #000 10px); }
+.notch.top::after { left: 100%; background: radial-gradient(circle at 100% 100%, transparent 9.5px, #000 10px); }
+.notch.top.small { width: 104px; }
+.notch.top .n-text, .notch.top .n-val { overflow: hidden; }
+.notch.top .n-text { text-overflow: ellipsis; }
+.face-box { position: relative; flex: none; width: 30px; height: 30px; display: grid; place-items: center; }
+.notch.top .face { width: 30px; height: 30px; }
+.notch.top.small .face-box { margin: 0 auto; }
+.notch.top.small .n-text, .notch.top.small .n-val { display: none; }
+/* something is using the microphone: a white dot by the eyes */
+.mic { position: absolute; top: 4px; right: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--eye); opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s var(--spring); }
+.notch[data-mic] .mic { opacity: 1; transform: none; }
+/* sleepy: lids half down; a wink: the right eye closes once */
+.notch[data-mood="sleepy"] .e-open { opacity: 1; transform: scaleY(.38) translateY(5px); }
+.notch[data-mood="wink"] .e-open { opacity: 1; transform: none; }
+.notch[data-mood="wink"] .e-open .r { animation: wink 1.6s var(--spring) .3s 2; }
+@keyframes wink { 0%, 100% { transform: none; } 14%, 30% { transform: scaleY(.12); } }
+/* the open panel: the real screenshot, growing out of the notch */
+.isle-open { position: absolute; top: 0; width: min(470px, calc(100vw - 20px)); border-radius: 0 0 26px 26px; overflow: hidden; background: #000;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .1), 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 60px rgba(0, 0, 0, .7);
+  opacity: 0; transform: scale(.62, .16); transform-origin: top center; pointer-events: none;
+  transition: transform .45s var(--spring), opacity .2s; }
+.isle-open img { width: 100%; margin-top: -12px; } /* the screenshot's own top rim goes behind the edge */
+.isle.open .isle-open { opacity: 1; transform: none; pointer-events: auto; }
+.isle.open .notch.top { opacity: 0; }
+
+.isle-hint { margin: 0 0 28px; font-size: 14px; color: var(--faint); }
+.isle-hint > span:first-child { display: inline-block; margin-right: 4px; animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px); } }
+.hint-touch { display: none; }
+@media (hover: none) { .hint-mouse { display: none; } .hint-touch { display: inline; } }
+
+/* the grid: the card the island is showing gets a brighter rim */
+.grid li { transition: box-shadow .3s, background .3s; }
+.grid li.on { background: var(--surface-hi); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+
+/* the header stays clear of the notch: below 1180 px only the language button */
+@media (max-width: 1179px) { .top nav a:not(.lang) { display: none; } }
+@media (max-width: 760px) { .notch.top { width: calc(100vw - 168px); } .isle-hint { margin-bottom: 22px; } }
