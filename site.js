@@ -9,7 +9,6 @@ const T = EN ? {
   share: 'Send the link', copy: 'Copy link', copied: 'Link copied',
   android: 'Meanwhile, you can install KDE Connect on this phone: Jelly shows its messages on your PC.',
   shareTitle: 'Jelly — a Dynamic Island for Windows',
-  video: 'Jelly in two minutes',
 } : {
   version: (v, mb) => `версия ${v}${mb ? ` · ${mb} МБ` : ''}`,
   started: 'Загрузка началась. Если браузер или Windows предупредят,',
@@ -18,7 +17,6 @@ const T = EN ? {
   share: 'Отправить ссылку', copy: 'Скопировать ссылку', copied: 'Ссылка скопирована',
   android: 'А пока можно поставить на этот телефон KDE Connect: Jelly будет показывать его сообщения на компьютере.',
   shareTitle: 'Jelly — Dynamic Island для Windows',
-  video: 'Jelly за пару минут',
 };
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
@@ -88,19 +86,17 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
   }
 })();
 
-// The video, once its YouTube id is in data-youtube.
+// The video: one big button until it is started, then the browser's own controls.
 (() => {
-  const s = document.getElementById('video');
-  const id = s && s.dataset.youtube;
-  if (!id || !/^[\w-]{6,20}$/.test(id)) return;
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
-  f.title = T.video;
-  f.loading = 'lazy';
-  f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-  f.allowFullscreen = true;
-  s.querySelector('.frame').append(f);
-  s.hidden = false;
+  const film = document.getElementById('film');
+  const play = document.getElementById('play');
+  if (!film || !play) return;
+  film.controls = false;
+  play.hidden = false;
+  const start = () => { play.hidden = true; film.controls = true; film.play().catch(() => {}); film.focus({ preventScroll: true }); };
+  play.addEventListener('click', start);
+  // At the end: the picture and the button again.
+  film.addEventListener('ended', () => { film.controls = false; film.load(); play.hidden = false; });
 })();
 
 // From 20 December to 7 January Jelly wears a knitted hat, by the visitor's own calendar.
