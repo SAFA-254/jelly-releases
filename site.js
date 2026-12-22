@@ -103,6 +103,13 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
   s.hidden = false;
 })();
 
+// From 20 December to 7 January Jelly wears a knitted hat, by the visitor's own calendar.
+(() => {
+  const d = new Date();
+  const day = (d.getMonth() + 1) * 100 + d.getDate();
+  if (day >= 1220 || day <= 107) document.documentElement.dataset.season = 'winter';
+})();
+
 // Jelly at the top edge of the window. Each part of the page says what the island shows while it
 // is in the middle of the screen (data-isle); hovering (or tapping) opens the real panel when the
 // part has one. The hero goes once through a day, then rests on the music.
